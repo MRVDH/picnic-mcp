@@ -301,30 +301,35 @@ export function fakePicnic(initialCart: Record<string, number> = {}) {
       },
     },
     delivery: {
+      // A delivery every week for eight weeks, the newest a week ago. Only the sixth has beans.
       getDeliverySummaries: async (statuses: string[]) =>
         statuses.includes("COMPLETED")
-          ? [
-              {
-                id: "delivery-1",
-                status: "COMPLETED",
-                creationTime: amsterdamTime(-8, 10),
-                windowStart: amsterdamTime(-7, 18),
-                windowEnd: amsterdamTime(-7, 19),
-                orderCount: 1,
-                totalPrice: 1047,
-                itemCount: 0,
-              },
-            ]
+          ? Array.from({ length: 8 }, (_, index) => ({
+              id: `delivery-${index + 1}`,
+              status: "COMPLETED",
+              creationTime: amsterdamTime(-7 * (index + 1) - 1, 10),
+              windowStart: amsterdamTime(-7 * (index + 1), 18),
+              windowEnd: amsterdamTime(-7 * (index + 1), 19),
+              orderCount: 1,
+              totalPrice: 1047,
+              itemCount: 0,
+            }))
           : [],
       getDeliveryPosition: async () => null,
       getDelivery: async (id: string) => ({
         id,
         orders: [
           {
-            id: "order-1",
+            id: `order-${id}`,
             items: [
               line({ productId: "s1000004", name: "Volkoren brood", quantity: 1 }),
               line({ productId: "s1000008", name: "Toiletpapier 3-laags", quantity: 1 }),
+              ...(id === "delivery-6"
+                ? [
+                    line({ productId: "s1000021", name: "Rode kidneybonen", quantity: 2 }),
+                    line({ productId: "s1000022", name: "Tortillawraps", quantity: 1 }),
+                  ]
+                : []),
             ],
           },
         ],
