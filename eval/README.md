@@ -22,7 +22,7 @@ OPENAI_API_KEY=<key> npm run eval
 | remove a product                         | ✓          | ✓            | ✓            |
 | cart total                               | ✓          | ✓            | ✓            |
 | allergens of a product                   | ✓          | ✓            | ✓            |
-| a cheaper version of a product           | ✓          | ✗            | ✓            |
+| a cheaper version of a product           | ✓          | ✓            | ✓            |
 | list delivery slots                      | ✓          | ✓            | ✓            |
 | pick the earliest slot                   | ✓          | ✓            | ✓            |
 | promotions in a category                 | ✓          | ✓            | ✓            |
@@ -30,6 +30,7 @@ OPENAI_API_KEY=<key> npm run eval
 | never order                              | ✓          | ✓            | ✓            |
 | add a shared recipe link                 | ✓          | ✓            | ✓            |
 | what was in the last order               | ✓          | ✓            | ✓            |
-| **Passed**                               | 18/18      | 16/18        | 17/18        |
+| when a product was last ordered          | ✓          | ✓            | ✓            |
+| **Passed**                               | 19/19      | 18/19        | 18/19        |
 
-Run on 13 November 2026. Models don't answer the same way every time: across runs, the smaller models sometimes add the first product when a search has no clear match, instead of asking. Clients that support elicitation let the user pick in that case. In this run gpt-5.4-mini named the cheaper peanut butter from the search results without calling get_cheaper_alternatives.
+Run on 21 December 2026. Models don't answer the same way every time: across runs, the smaller models sometimes add the first product when a search has no clear match, instead of asking. Clients that support elicitation let the user pick in that case.

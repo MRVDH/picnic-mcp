@@ -198,4 +198,16 @@ export const CASES: Case[] = [
         /brood/i.test(o.text) ? null : "the answer doesn't list the products"
       ),
   },
+  {
+    id: "when a product was last ordered",
+    message:
+      "Wanneer heb ik voor het laatst kidneybonen besteld? Wat zat er nog meer in die bestelling?",
+    tools: ["cart", "deliveries"],
+    check: (o) =>
+      first(
+        needs(o, "get_deliveries"),
+        unchanged(o),
+        /tortilla/i.test(o.text) ? null : "the answer doesn't list the rest of that order"
+      ),
+  },
 ];
