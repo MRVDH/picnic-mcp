@@ -343,6 +343,7 @@ describe("deliveries", () => {
     expect(picnic.delivery.getDeliverySummaries).toHaveBeenCalledWith(["CURRENT"]);
     expect(json().deliveries).toEqual([
       {
+        date: "2026-10-23",
         window: "Fri 23 Oct, 18:00-19:00",
         itemCount: 1,
         total: "€ 50,00",
